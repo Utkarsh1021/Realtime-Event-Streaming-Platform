@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'Real-Time Event Streaming & Analytics Platform'
+    orgId: 1
+    folder: 'Platform Dashboards'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
