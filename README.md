@@ -82,7 +82,7 @@ flowchart TD
 ## API Documentation
 
 ### 1. Event Ingestion (Producer)
-* **Endpoint**: `POST http://localhost:8080/events`
+* **Endpoint**: `POST http://localhost:18080/events`
 * **Content-Type**: `application/json`
 * **Headers**: `X-Request-ID` (Optional, generated if missing)
 * **Sample Request**:
@@ -107,7 +107,7 @@ flowchart TD
 ### 2. Stats & Aggregations (Analytics)
 
 * **GET /analytics/events**
-  * **Endpoint**: `http://localhost:8082/analytics/events`
+  * **Endpoint**: `http://localhost:18082/analytics/events`
   * **Response (200 OK)**:
     ```json
     {
@@ -120,7 +120,7 @@ flowchart TD
     ```
 
 * **GET /analytics/payments**
-  * **Endpoint**: `http://localhost:8082/analytics/payments`
+  * **Endpoint**: `http://localhost:18082/analytics/payments`
   * **Response (200 OK)**:
     ```json
     {
@@ -130,7 +130,7 @@ flowchart TD
     ```
 
 * **GET /analytics/users**
-  * **Endpoint**: `http://localhost:8082/analytics/users`
+  * **Endpoint**: `http://localhost:18082/analytics/users`
   * **Response (200 OK)**:
     ```json
     {
@@ -142,9 +142,9 @@ flowchart TD
 
 ### 3. Monitoring & Dashboards
 
-* **Metrics Route**: `/metrics` (available on `localhost:8080`, `localhost:8081`, and `localhost:8082`)
-* **Prometheus Server**: `http://localhost:9090`
-* **Grafana Dashboard**: `http://localhost:3000` (User/Password: `admin` / `admin`)
+* **Metrics Route**: `/metrics` (available on `localhost:18080` (Producer), `localhost:18081` (Consumer), and `localhost:18082` (Analytics))
+* **Prometheus Server**: `http://localhost:19090`
+* **Grafana Dashboard**: `http://localhost:13000` (User/Password: `admin` / `admin`)
 
 ---
 
@@ -153,7 +153,7 @@ flowchart TD
 * **Launch the Platform**: `make up`
 * **Stop the Platform**: `make down` (Clears postgres volumes and kafka topics)
 * **Tailing Logs**: `make logs`
-* **Inject Seed Data**: `make seed` (Sends mock payment and signup events using curl)
+* **Inject Seed Data**: `make seed` (Sends mock payment and signup events using curl to port 18080)
 * **Run Tests**: `make test` (Executes the Go unit testing suite inside docker)
 
 ---
@@ -174,7 +174,7 @@ flowchart TD
 ---
 
 ## Dashboard Visuals
-*(Dashboard configurations are pre-provisioned. Access the dashboard via Grafana at `http://localhost:3000`)*
+*(Dashboard configurations are pre-provisioned. Access the dashboard via Grafana at `http://localhost:13000`)*
 
 ### Platform Monitoring Dashboard Screenshot Placeholder
 ![Dashboard Preview Placeholder](https://raw.githubusercontent.com/grafana/grafana/main/public/img/grafana_icon.svg)

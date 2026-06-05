@@ -59,9 +59,15 @@ func TestWorkerPool_ProcessEventFlow(t *testing.T) {
 	var wg sync.WaitGroup
 	wg.Add(1)
 
+	fetched := false
 	// Fetch one message, then block/wait
 	mockReader := &MockMessageReader{
 		fetchFunc: func(ctx context.Context) (kafka.Message, error) {
+			if fetched {
+				<-ctx.Done()
+				return kafka.Message{}, ctx.Err()
+			}
+			fetched = true
 			wg.Done()
 			return kafka.Message{
 				Topic: "event-stream",

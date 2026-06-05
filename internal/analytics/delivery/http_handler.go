@@ -53,7 +53,7 @@ func (h *HttpHandler) GetEvents(c *gin.Context) {
 
 	res, err := h.usecase.GetEvents(ctx)
 	if err != nil {
-		ctxLogger.Error("Error retrieving event analytics", err)
+		ctxLogger.Error("Error retrieving event analytics", "error", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch event statistics"})
 		return
 	}
@@ -68,7 +68,7 @@ func (h *HttpHandler) GetPayments(c *gin.Context) {
 
 	res, err := h.usecase.GetPayments(ctx)
 	if err != nil {
-		ctxLogger.Error("Error retrieving payment analytics", err)
+		ctxLogger.Error("Error retrieving payment analytics", "error", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch payment statistics"})
 		return
 	}
@@ -83,7 +83,7 @@ func (h *HttpHandler) GetUsers(c *gin.Context) {
 
 	res, err := h.usecase.GetUsers(ctx)
 	if err != nil {
-		ctxLogger.Error("Error retrieving user analytics", err)
+		ctxLogger.Error("Error retrieving user analytics", "error", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch user statistics"})
 		return
 	}

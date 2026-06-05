@@ -115,7 +115,7 @@ func (wp *WorkerPool) worker(ctx context.Context, id int) {
 		// Process event with backoff retry
 		err = wp.processWithRetry(jobCtx, id, &event)
 		if err != nil {
-			ctxLogger.Error("Worker failed to store event after max retries", err, 
+			ctxLogger.Error("Worker failed to store event after max retries", "error", err, 
 				"worker_id", id, 
 				"user_id", event.UserID,
 			)
@@ -136,7 +136,7 @@ func (wp *WorkerPool) worker(ctx context.Context, id int) {
 		metrics.ProcessingTime.WithLabelValues("kafka_commit").Observe(duration)
 
 		if err != nil {
-			ctxLogger.Error("Failed to commit offset for message", err, "worker_id", id)
+			ctxLogger.Error("Failed to commit offset for message", "error", err, "worker_id", id)
 		}
 	}
 }

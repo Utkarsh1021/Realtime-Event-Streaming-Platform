@@ -112,7 +112,7 @@ func (h *HttpHandler) PublishEvent(c *gin.Context) {
 	}
 
 	if err := h.usecase.PublishEvent(ctx, &event); err != nil {
-		ctxLogger.Error("error publishing event", err)
+		ctxLogger.Error("error publishing event", "error", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to stream event to broker"})
 		return
 	}
